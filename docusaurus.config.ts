@@ -1,4 +1,5 @@
 import {themes as prismThemes} from 'prism-react-renderer';
+import {SITE_NOTICE, getSiteNoticeAnnouncementContent} from './site-notice.config';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
@@ -114,6 +115,16 @@ const config: Config = {
   ],
 
   themeConfig: {
+    ...(SITE_NOTICE.enabled
+      ? {
+          announcementBar: {
+            content: getSiteNoticeAnnouncementContent(),
+            backgroundColor: 'var(--site-notice-bg)',
+            textColor: 'var(--site-notice-text)',
+            isCloseable: false,
+          },
+        }
+      : {}),
     // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
     navbar: {
